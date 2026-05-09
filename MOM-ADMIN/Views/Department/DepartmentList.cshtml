@@ -1,0 +1,160 @@
+@model List<Minutes_Of_Meetings.Models.DepartmentModel>
+
+<div class="jobie-card">
+    <div class="card-title-header d-flex justify-content-between align-items-center mb-4">
+
+        <h4 class="mb-0 fw-bold">
+            <i class="bi bi-diagram-3-fill me-2 text-primary"></i>
+            Department List
+        </h4>
+
+        <div class="d-flex align-items-center">
+
+            <!-- SEARCH FORM -->
+            <form asp-controller="Department" asp-action="DepartmentList" method="get" class="d-flex me-3">
+
+                <div class="search-box me-2">
+                    <i class="bi bi-search"></i>
+
+                    <input type="text"
+                           name="searchtext"
+                           class="form-control"
+                           placeholder="Search department..."
+                           value="@Context.Request.Query["searchtext"]">
+                </div>
+
+                <button type="submit" class="btn btn-outline-primary btn-sm">
+                    Search
+                </button>
+
+            </form>
+
+            <!-- ADD BUTTON -->
+            <a asp-controller="Department"
+               asp-action="DepartmentAddEdit"
+               class="btn btn-primary rounded-pill btn-sm me-2">
+
+                <i class="bi bi-plus-lg"></i>
+                Add New
+
+            </a>
+
+            <!-- EXPORT BUTTON -->
+            <a asp-controller="Department"
+               asp-action="ExportToExcel"
+               class="btn btn-outline-secondary rounded-pill btn-sm">
+
+                <i class="bi bi-download"></i>
+                Export
+
+            </a>
+
+        </div>
+    </div>
+
+
+    <!-- SUCCESS MESSAGE -->
+    @if (TempData["Success"] != null || TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success rounded-pill fst-italic py-2 px-4 shadow-sm mb-4 border-0">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            @(TempData["Success"] ?? TempData["SuccessMessage"])
+        </div>
+    }
+
+
+    <!-- ERROR MESSAGE -->
+    @if (TempData["Error"] != null || TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger rounded-pill fst-italic py-2 px-4 shadow-sm mb-4 border-0">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            @(TempData["Error"] ?? TempData["ErrorMessage"])
+        </div>
+    }
+
+
+
+    <div class="table-responsive">
+
+        <table class="jobie-table">
+
+            <thead>
+                <tr>
+                    <th>Department Name</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var dept in Model)
+                    {
+                        <tr>
+
+                            <td class="fw-medium text-dark">
+                                @dept.DepartmentName
+                            </td>
+
+                            <td class="text-end">
+
+                                <div class="action-buttons justify-content-end">
+
+                                    <!-- EDIT BUTTON -->
+                                    <a asp-controller="Department"
+                                       asp-action="DepartmentAddEdit"
+                                       asp-route-id="@dept.DepartmentID"
+                                       class="btn btn-info btn-sm text-white"
+                                       title="Edit">
+
+                                        <i class="bi bi-pencil"></i>
+
+                                    </a>
+
+
+                                    <!-- DELETE BUTTON -->
+                                    <form asp-controller="Department"
+                                          asp-action="Delete"
+                                          asp-route-id="@dept.DepartmentID"
+                                          method="post"
+                                          class="d-inline">
+
+                                        <button type="submit"
+                                                class="btn btn-danger btn-sm"
+                                                onclick="return confirm('Delete this department?');"
+                                                title="Delete">
+
+                                            <i class="bi bi-trash"></i>
+
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+
+                        <td colspan="2"
+                            class="text-center py-5 text-muted">
+
+                            No departments found
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+</div>

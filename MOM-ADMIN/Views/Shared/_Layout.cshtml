@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minutes of Meeting
+        @ViewData["Title"]</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom Jobie Style -->
+    <link href="~/css/jobie-style.css" rel="stylesheet" />
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="jobie-sidebar" id="jobieSidebar">
+        <div class="sidebar-logo">
+            <i class="bi bi-briefcase-fill"></i> Minutes of Meeting
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li>
+                <a asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-house-door"></i> Dashboard
+                </a>
+            </li>
+            <li>
+                <a asp-controller="Department" asp-action="DepartmentList">
+                    <i class="bi bi-diagram-3"></i> Departments
+                </a>
+            </li>
+            <li>
+                <a asp-controller="Meeting" asp-action="MeetingList">
+                    <i class="bi bi-calendar-event"></i> Meetings
+                </a>
+            </li>
+            <li>
+                <a asp-controller="MeetingType" asp-action="MeetingTypeList">
+                    <i class="bi bi-tags"></i> Meeting Types
+                </a>
+            </li>
+            <li>
+                <a asp-controller="MeetingVenue" asp-action="MeetingVenueList">
+                    <i class="bi bi-geo-alt"></i> Venues
+                </a>
+            </li>
+            <li>
+                <a asp-controller="StaffMember" asp-action="StaffMemberList">
+                    <i class="bi bi-people"></i> Staff Members
+                </a>
+            </li>
+            <li>
+                <a asp-controller="MeetingMember" asp-action="MeetingMemberList">
+                    <i class="bi bi-person-check"></i> Meeting Members
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="jobie-main" id="jobieMain">
+        
+        <!-- Header -->
+        <header class="jobie-header">
+            <div class="header-left">
+                <button class="toggle-btn" id="sidebarToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+            </div>
+
+            <div class="header-right">
+                <div class="icon-btn">
+                    <i class="bi bi-bell"></i>
+                    <span class="badge-dot"></span>
+                </div>
+                <div class="icon-btn">
+                    <i class="bi bi-envelope"></i>
+                </div>
+                <div class="profile-dropdown">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=4e22a3&color=fff" alt="Profile">
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic View Content -->
+        <div class="page-content">
+            @RenderBody()
+        </div>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmxc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    
+    <!-- Custom Jobie JS -->
+    <script src="~/js/jobie-main.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,34 @@
+@model Minutes_Of_Meetings.Models.MeetingVenue
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="jobie-card">
+
+            <div class="card-title-header d-flex justify-content-between align-items-center mb-4">
+                <h4 class="mb-0 fw-bold">
+                    <i class="bi bi-geo-alt-fill me-2 text-primary"></i>
+                    @(Model?.MeetingVenueID > 0 ? "Edit Meeting Venue" : "Add Meeting Venue")
+                </h4>
+            </div>
+
+            <form class="row g-4" asp-action="save" method="post">
+                <input type="hidden" asp-for="MeetingVenueID" />
+
+                <div class="col-12">
+                    <label asp-for="MeetingVenueName" class="form-label">Meeting Venue Name</label>
+                    <input type="text" asp-for="MeetingVenueName" class="form-control" placeholder="Enter meeting venue name">
+                    <span class="text-danger small" asp-validation-for="MeetingVenueName"></span>
+                </div>
+
+                <div class="col-12 text-center mt-5">
+                    <button type="submit" class="btn btn-primary px-5 me-3">
+                        <i class="bi bi-check-lg"></i> Save
+                    </button>
+                    <a asp-action="MeetingVenueList" class="btn btn-outline-secondary px-5">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

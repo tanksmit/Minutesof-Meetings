@@ -1,0 +1,62 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="row">
+    <!-- Main Dashboard Area -->
+    <div class="col-lg-12">
+        <h2 class="page-title mb-4">Dashboard Overview</h2>
+        
+        <!-- Stats Widgets -->
+        <div class="row">
+            <div class="col-xxl-4 col-md-6 mb-4">
+                <div class="jobie-card d-flex align-items-center h-100">
+                    <div class="me-4 text-primary" style="font-size: 3rem;">
+                        <i class="bi bi-calendar-check text-primary"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-muted mb-1">Total Meetings</h6>
+                        <h2 class="mb-0 fw-bold">45</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xxl-4 col-md-6 mb-4">
+                <div class="jobie-card d-flex align-items-center h-100">
+                    <div class="me-4 text-info" style="font-size: 3rem;">
+                        <i class="bi bi-diagram-3 text-info"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-muted mb-1">Departments</h6>
+                        <h2 class="mb-0 fw-bold">12</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xxl-4 col-md-12 mb-4">
+                <div class="jobie-card d-flex align-items-center h-100">
+                    <div class="me-4 text-success" style="font-size: 3rem;">
+                        <i class="bi bi-people text-success"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-muted mb-1">Staff Members</h6>
+                        <h2 class="mb-0 fw-bold">130</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity Chart/Table Placeholder -->
+        <div class="jobie-card mt-2">
+            <div class="card-title-header">
+                <h4>Recent Meetings</h4>
+                <a href="/Meeting/MeetingList" class="btn btn-outline-secondary btn-sm rounded-pill">View All</a>
+            </div>
+            
+            <div class="text-center py-5 text-muted">
+                <i class="bi bi-graph-up fs-1"></i>
+                <p class="mt-3">Widgets and charts can be integrated here matching the Jobie white floating card style.</p>
+            </div>
+        </div>
+    </div>
+</div>

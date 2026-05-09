@@ -1,0 +1,40 @@
+@model Minutes_Of_Meetings.Models.MeetingType
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="jobie-card">
+
+            <div class="card-title-header d-flex justify-content-between align-items-center mb-4">
+                <h4 class="mb-0 fw-bold">
+                    <i class="bi bi-tags-fill me-2 text-primary"></i>
+                    @(Model?.MeetingTypeID > 0 ? "Edit Meeting Type" : "Add Meeting Type")
+                </h4>
+            </div>
+
+            <form class="row g-4" asp-action="save" method="post">
+                <input type="hidden" asp-for="MeetingTypeID" />
+
+                <div class="col-12">
+                    <label asp-for="MeetingTypeName" class="form-label">Meeting Type Name</label>
+                    <input type="text" asp-for="MeetingTypeName" class="form-control" placeholder="Enter meeting type name">
+                    <span class="text-danger small" asp-validation-for="MeetingTypeName"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Remarks" class="form-label">Remarks</label>
+                    <textarea class="form-control" asp-for="Remarks" rows="3" placeholder="Enter remarks (optional)"></textarea>
+                    <span class="text-danger small" asp-validation-for="Remarks"></span>
+                </div>
+
+                <div class="col-12 text-center mt-5">
+                    <button type="submit" class="btn btn-primary px-5 me-3">
+                        <i class="bi bi-check-lg"></i> Submit
+                    </button>
+                    <a asp-action="MeetingTypeList" class="btn btn-outline-secondary px-5">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

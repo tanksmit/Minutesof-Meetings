@@ -1,0 +1,79 @@
+@model List<Minutes_Of_Meetings.Models.MeetingVenue>
+
+<div class="jobie-card">
+    <div class="card-title-header d-flex justify-content-between align-items-center mb-4">
+        <h4 class="mb-0 fw-bold">
+            <i class="bi bi-geo-alt-fill me-2 text-primary"></i> Meeting Venues
+        </h4>
+        <div class="d-flex align-items-center">
+            <div class="search-box me-3">
+                <i class="bi bi-search"></i>
+                <input type="text" placeholder="Search here...">
+            </div>
+            <a asp-controller="MeetingVenue" asp-action="ExportToExcel" class="btn btn-primary rounded-pill btn-sm">
+                <i class="bi bi-plus-lg"></i> Add New
+            </a>
+            <a asp-controller="MeetingVenue"
+               asp-action="ExportToExcel"
+               class="btn btn-outline-secondary rounded-pill btn-sm">
+
+                <i class="bi bi-download"></i>
+                Export
+
+            </a>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success rounded-pill fst-italic py-2 px-4 shadow-sm mb-4 border-0">
+            <i class="bi bi-check-circle-fill me-2"></i> @TempData["Success"]
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger rounded-pill fst-italic py-2 px-4 shadow-sm mb-4 border-0">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> @TempData["Error"]
+        </div>
+    }
+
+    <div class="table-responsive">
+        <table class="jobie-table">
+            <thead>
+                <tr>
+                    <th>Venue Name</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-medium text-dark">@item.MeetingVenueName</td>
+                            <td class="text-end">
+                                <div class="action-buttons justify-content-end">
+                                    <a asp-controller="MeetingVenue" asp-action="MeetingVenueAddEdit" asp-route-id="@item.MeetingVenueID" class="btn btn-info btn-sm text-white" title="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <form asp-controller="MeetingVenue" asp-action="Delete" asp-route-id="@item.MeetingVenueID" method="post" class="d-inline">
+                                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Delete this venue?');" title="Delete">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="2" class="text-center py-5 text-muted">No venues found</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
